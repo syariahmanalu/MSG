@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Home</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:#020617;
+  color:white;
+  overflow:hidden;
+}
+
+/* background glow */
+.bg{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:
+    radial-gradient(circle at 20% 30%, #ec489955, transparent 40%),
+    radial-gradient(circle at 80% 70%, #6366f155, transparent 40%);
+  animation:move 12s infinite alternate;
+}
+@keyframes move{
+  from{transform:translateY(0)}
+  to{transform:translateY(-30px)}
+}
+
+/* container */
+.container{
+  position:relative;
+  max-width:1000px;
+  margin:auto;
+  padding:50px 20px;
+}
+
+/* title */
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:32px;
+}
+
+/* grid */
+.grid{
+  margin-top:40px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+/* card */
+.card{
+  background:rgba(255,255,255,0.05);
+  padding:25px;
+  border-radius:18px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.card h3{
+  margin:0;
+}
+
+.card p{
+  opacity:.6;
+  font-size:14px;
+}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.03);
+  background:rgba(255,255,255,0.08);
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+/* tombol */
+.btn{
+  margin-top:20px;
+  margin-right:10px;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ec4899;
+  color:white;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 10px 25px rgba(236,72,153,.3);
+}
+
+/* LOVE FLOAT */
+.heart{
+  position:fixed;
+  color:#ec4899;
+  font-size:18px;
+  animation:float 2s linear forwards;
+}
+
+@keyframes float{
+  from{
+    transform:translateY(0) scale(1);
+    opacity:1;
+  }
+  to{
+    transform:translateY(-150px) scale(1.5);
+    opacity:0;
+  }
+}
+
+/* popup */
+.popup{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(.8);
+  background:#111827;
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  opacity:0;
+  transition:.3s;
+}
+
+.popup.show{
+  opacity:1;
+  transform:translate(-50%,-50%) scale(1);
+}
+</style>
+</head>
+
+<body onclick="randomHeart(event)">
+
+<div class="bg"></div>
+
+<div class="container">
+
+<h1 id="title"></h1>
+
+<p style="opacity:.6">
+this space is only for you
+</p>
+
+<!-- tombol interaktif -->
+<button class="btn" onclick="showLove()">Click for Love 💖</button>
+<button class="btn" onclick="go('message.html')">Secret Message</button>
+
+<!-- menu -->
+<div class="grid">
+
+  <div class="card" onclick="go('feeling.html')">
+    <h3>Feelings</h3>
+    <p>what I feel but rarely say</p>
+  </div>
+
+  <div class="card" onclick="go('love.html')">
+    <h3>Love</h3>
+    <p>the quiet kind of love</p>
+  </div>
+
+  <div class="card" onclick="go('letter.html')">
+    <h3>Letter</h3>
+    <p>a message meant only for you</p>
+  </div>
+
+</div>
+
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <h2>I love you 💌</h2>
+  <p id="msg"></p>
+  <button class="btn" onclick="closePop()">Close</button>
+</div>
+
+<script>
+let name = localStorage.getItem("nama") || "you";
+document.getElementById("title").innerText = "For " + name;
+
+/* klik layar → hati */
+function randomHeart(e){
+  let heart=document.createElement("div");
+  heart.innerHTML="❤";
+  heart.className="heart";
+  heart.style.left=e.clientX+"px";
+  heart.style.top=e.clientY+"px";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),2000);
+}
+
+/* tombol love */
+function showLove(){
+  for(let i=0;i<15;i++){
+    let heart=document.createElement("div");
+    heart.innerHTML="❤";
+    heart.className="heart";
+    heart.style.left=Math.random()*100+"%";
+    heart.style.top="80%";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),2000);
+  }
+
+  document.getElementById("popup").classList.add("show");
+
+  document.getElementById("msg").innerText =
+  "I love you, " + name + ".\n\n" +
+  "Tidak selalu terlihat, tapi selalu ada.\n" +
+  "And I truly mean it.";
+}
+
+function closePop(){
+  document.getElementById("popup").classList.remove("show");
+}
+
+function go(x){
+  window.location.href=x;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body{
+  background:#020617;
+  color:white;
+  padding:50px;
+  font-family:sans-serif;
+  line-height:2;
+}
+
+.box{
+  max-width:700px;
+  margin:auto;
+}
+
+.heart{
+  position:fixed;
+  color:#ec4899;
+  animation:float 2s linear forwards;
+}
+
+@keyframes float{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-120px);opacity:0}
+}
+
+.btn{
+  margin-top:20px;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ec4899;
+  color:white;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Love</h2>
+
+<p>
+Aku tidak selalu tahu bagaimana cara menjelaskan semuanya. Tidak selalu tahu bagaimana cara menunjukkan apa yang sebenarnya aku rasakan.
+</p>
+
+<p>
+But if I have to be honest… I love you. Bukan dengan cara yang berisik, tapi dengan cara yang tenang — yang tetap ada meskipun tidak selalu terlihat.
+</p>
+
+<button class="btn" onclick="loveEffect()">Tap ❤️</button>
+
+<br><br>
+<a href="home.html">Back</a>
+
+</div>
+
+<script>
+function loveEffect(){
+  for(let i=0;i<10;i++){
+    let h=document.createElement("div");
+    h.innerHTML="❤";
+    h.className="heart";
+    h.style.left=Math.random()*100+"%";
+    h.style.top="80%";
+    document.body.appendChild(h);
+
+    setTimeout(()=>h.remove(),2000);
+  }
+}
+</script>
+
+</body>
+</html>

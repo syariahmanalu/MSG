@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+<style>
+body{
+  background:#020617;
+  color:white;
+  font-family:'Poppins';
+  padding:50px;
+  line-height:2;
+}
+
+.box{
+  max-width:700px;
+  margin:auto;
+  animation:fade 1s;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1}
+}
+
+.hidden{
+  opacity:0;
+  transform:translateY(20px);
+  transition:.5s;
+}
+
+.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.btn{
+  margin-top:20px;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ec4899;
+  color:white;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>Feelings</h2>
+
+<p>
+Perasaan ini tidak datang dengan cara yang besar. Tidak ada sesuatu yang dramatis, tapi justru karena itu semuanya terasa lebih jujur. It grows quietly, tanpa perlu diperlihatkan.
+</p>
+
+<p id="more" class="hidden">
+Dan semakin aku mencoba mengabaikannya, semakin aku sadar bahwa semuanya tetap ada. Tidak hilang, tidak berubah. Mungkin itu yang membuat semuanya terasa berbeda — karena ini bukan sesuatu yang sementara.
+</p>
+
+<button class="btn" onclick="reveal()">Read More</button>
+
+<br><br>
+<a href="home.html">Back</a>
+</div>
+
+<script>
+function reveal(){
+  document.getElementById("more").classList.add("show");
+}
+</script>
+
+</body>
+</html>

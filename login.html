@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#0f172a,#020617);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  color:white;
+}
+
+.box{
+  text-align:center;
+  padding:40px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(10px);
+  animation:fade 1s ease;
+}
+
+input{
+  padding:12px;
+  width:260px;
+  border-radius:12px;
+  border:none;
+  margin-top:15px;
+  background:#111827;
+  color:white;
+}
+
+button{
+  margin-top:15px;
+  padding:10px 25px;
+  border:none;
+  border-radius:20px;
+  background:#ec4899;
+  color:white;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 20px rgba(236,72,153,.3);
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>Private Space</h2>
+  <p style="opacity:.6">from syariah</p>
+
+  <input id="name" placeholder="tulis nama kamu">
+  <br>
+
+  <button onclick="login()">Enter</button>
+</div>
+
+<script>
+function login(){
+  let n = document.getElementById("name").value.trim();
+  if(n !== ""){
+    localStorage.setItem("nama", n);
+    window.location.href="home.html";
+  }else{
+    alert("Isi nama dulu ya");
+  }
+}
+</script>
+
+</body>
+</html>
